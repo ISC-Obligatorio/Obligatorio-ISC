@@ -44,3 +44,14 @@ module "ASG" {
 module "launch_template" {
     source = "./modules/launch_template"
 }
+
+module "load_balancer" {
+    source = "./modules/load_balancer"
+
+    # Le paso subnets al lb
+    lb_subnet_publica_1 = var.subnet-publica-1
+    lb_subnet_publica_2 = var.subnet-publica-2
+
+    # Le paso el TG arn al LB
+    lb_tg_arn = module.target_group.target_group_arn
+}
