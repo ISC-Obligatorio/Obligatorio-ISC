@@ -36,4 +36,11 @@ module "ASG" {
 
     asg_subnet_publica_1 = var.subnet-publica-1
     asg_subnet_publica_2 = var.subnet-publica-2
+
+    # Saco el launch_template_id del modulo de launch_template
+    launch_template_id = module.launch_template.launch_template_id
+}
+
+module "launch_template" {
+    source = "./modules/launch_template"
 }

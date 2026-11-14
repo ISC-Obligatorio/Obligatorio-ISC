@@ -8,11 +8,12 @@ resource "aws_autoscaling_group" "ASG" {
 
     target_group_arns           = var.target_group_arn
 
+    # Detecto si una instancia falla en el TG para reemplazarla
     health_check_type           = "ELB"
     health_check_grace_period   = 300
 
     launch_template {
-        id                      = 
-        version                 = 
+        id                      = var.launch_template_id
+        version                 = "$latest"
     }
 }
