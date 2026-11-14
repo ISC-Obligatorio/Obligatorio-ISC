@@ -27,3 +27,13 @@ module "target_group" {
     # Saco el vpc_id del módulo de VPC (Networking)
     network_vpc_id = module.vpc.vpc_id
 }
+
+module "ASG" {
+    source = "./modules/ASG"
+
+    # Saco el target_group_arn del modulo de lb_tg (Target Group)
+    target_group_arn = module.target_group.target_group_arn
+
+    asg_subnet_publica_1 = var.subnet-publica-1
+    asg_subnet_publica_2 = var.subnet-publica-2
+}
