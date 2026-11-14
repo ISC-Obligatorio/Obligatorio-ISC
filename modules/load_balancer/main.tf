@@ -3,7 +3,7 @@ resource "aws_lb" "lb" {
     internal = false # Permito tráfico desde fuera
     load_balancer_type = "application"
     subnets = [lb_subnet_publica_1, lb_subnet_publica_2]
-    security_groups = [] # -- COMPLETAR 
+    security_groups = [var.sg_lb_id] 
 }
 
 resource "aws_lb_listener" "lb_listener" {

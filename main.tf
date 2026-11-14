@@ -16,9 +16,12 @@ module "database" {
         module.vpc.subnet_privada_rds_1_id,
         module.vpc.subnet_privada_rds_2_id
     ]
-    asg_sg_id   = "sg-temporal"
+    asg_sg_id   = module.ASG.asg_id
     username    = var.username
     password    = var.password
+
+    # Le mando el id del SG del RDS
+    sg_rds_id = module.security_groups.sg_rds_id
 }
 
 module "target_group" {
@@ -43,6 +46,9 @@ module "ASG" {
 
 module "launch_template" {
     source = "./modules/launch_template"
+
+    # Le paso el output del security group
+    sg_template_id = module.security_groups.sg_template_id
 }
 
 module "load_balancer" {
@@ -54,4 +60,13 @@ module "load_balancer" {
 
     # Le paso el TG arn al LB
     lb_tg_arn = module.target_group.target_group_arn
+
+    # Le paso el output del security group
+    sg_lb_id = module.security_groups.sg_lb_id
+}
+
+module "security_groups" {
+    source = "./modules/security_groups"
+
+    sg_vpc_id = module.vpc.vpc_id
 }

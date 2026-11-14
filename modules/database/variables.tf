@@ -17,3 +17,5 @@ variable "username" {
 variable "password" {
     type = string  
 }
+
+variable "sg_rds_id" {} # Me lo pasa el archivo main desde el modulo de SG

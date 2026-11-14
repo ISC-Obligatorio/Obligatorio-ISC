@@ -15,8 +15,7 @@ resource "aws_launch_template" "launch_template" {
     image_id = data.aws_ami.ami.id
     instance_type = "t3.micro"
 
-    #-- COMPLETAR
-    vpc_security_group_ids = [] 
+    vpc_security_group_ids = [var.sg_template_id]
 
     #-- COMPLETAR
     user_data = base64decode(<<-EOF
