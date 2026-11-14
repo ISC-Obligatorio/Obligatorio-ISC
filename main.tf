@@ -70,3 +70,7 @@ module "security_groups" {
 
     sg_vpc_id = module.vpc.vpc_id
 }
+
+#Agrego la pass harcodeada del rds en tfvars (cambiar esto). 
+#NOTA: PONER TODOS LOS VALUES DE VARIABLES EN TFVARS Y QUE NO QUEDEN 
+#POR DEFAULT EN variables.tf (Funciona igual pero no queda prolijo)
