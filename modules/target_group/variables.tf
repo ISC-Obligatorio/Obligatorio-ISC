@@ -1,0 +1,1 @@
+variable "network_vpc_id" {} # Me lo pasa el archivo main que saco del modulo de VPC
