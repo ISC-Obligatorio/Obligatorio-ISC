@@ -41,7 +41,7 @@ resource "aws_launch_template" "launch_template" {
         -e DB_PASS="12345678" \
         seba904/obligatorio-isc:latest
         mysql -h e-commerce-db-instance.cm2grq1jvbub.us-east-1.rds.amazonaws.com -u admin -p12345678 -e "CREATE DATABASE IF NOT EXISTS ecommerce;"
-        docker exec ecommerce-app cat /var/www/html/db-settings.sql | mysql -h e-commerce-db-instance.cm2grq1jvbub.us-east-1.rds.amazonaws.com -u admin -p12345678 mysql < /home/adler/Documents/e-commerce-obligatorio-2025/db-settings.sql
+        docker exec ecommerce-app cat /var/www/html/db-settings.sql | mysql -h e-commerce-db-instance.cm2grq1jvbub.us-east-1.rds.amazonaws.com -u admin -p12345678 ecommerce < /home/adler/Documents/e-commerce-obligatorio-2025/db-settings.sql
     EOF
     )
 }

@@ -1,6 +1,6 @@
 provider "aws" {
     region = var.aws_region
-    profile = "ORT"
+    profile = "default"
 }
 #provider "docker" {
 #    registry_auth {
