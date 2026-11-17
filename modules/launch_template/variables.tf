@@ -1,0 +1,1 @@
+variable "sg_template_id" {} # Me lo pasa archivo main desde el modulo SG
