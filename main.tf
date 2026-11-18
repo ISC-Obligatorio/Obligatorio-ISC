@@ -37,8 +37,8 @@ module "ASG" {
     # Saco el target_group_arn del modulo de lb_tg (Target Group)
     target_group_arn = module.target_group.target_group_arn
 
-    asg_subnet_publica_1 = var.subnet-publica-1
-    asg_subnet_publica_2 = var.subnet-publica-2
+    asg_subnet_publica_1 = module.vpc.lb_subnet_publica_1_id   #asg_subnet_publica_1 = var.subnet-publica-1  pasar el id no el cidr
+    asg_subnet_publica_2 = module.vpc.lb_subnet_publica_2_id 
 
     # Saco el launch_template_id del modulo de launch_template
     launch_template_id = module.launch_template.launch_template_id
@@ -55,8 +55,8 @@ module "load_balancer" {
     source = "./modules/load_balancer"
 
     # Le paso subnets al lb
-    lb_subnet_publica_1 = var.subnet-publica-1
-    lb_subnet_publica_2 = var.subnet-publica-2
+    lb_subnet_publica_1 = module.vpc.lb_subnet_publica_1_id # mismo caso que modulo asg
+    lb_subnet_publica_2 = module.vpc.lb_subnet_publica_2_id 
 
     # Le paso el TG arn al LB
     lb_tg_arn = module.target_group.target_group_arn
