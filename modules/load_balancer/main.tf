@@ -2,7 +2,7 @@ resource "aws_lb" "lb" {
     name = "lb"
     internal = false # Permito tráfico desde fuera
     load_balancer_type = "application"
-    subnets = [var.lb_subnet_publica_1, var.lb_subnet_publica_2] # agregue var.
+    subnets = [lb_subnet_publica_1, lb_subnet_publica_2]
     security_groups = [var.sg_lb_id] 
 }
 
