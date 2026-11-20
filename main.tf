@@ -17,8 +17,8 @@ module "database" {
         module.vpc.subnet_privada_rds_2_id
     ]
     asg_sg_id   = module.ASG.asg_id
-    username    = var.username
-    password    = var.password
+    username    = var.DB_USER
+    password    = var.DB_PASS
 
     # Le mando el id del SG del RDS
     sg_rds_id = module.security_groups.sg_rds_id
