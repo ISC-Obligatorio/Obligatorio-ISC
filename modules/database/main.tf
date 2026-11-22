@@ -1,5 +1,5 @@
 resource "aws_db_subnet_group" "db_subnet_group" {
-    name        = "e-commerce-database"
+    name_prefix = "e-commerce-db-"
     subnet_ids  = var.private_subnet_rds_ids
     tags = {
       Name = "e-commerce-db"
@@ -9,6 +9,7 @@ resource "aws_db_subnet_group" "db_subnet_group" {
 resource "aws_db_instance" "e-commerce-db" {
     identifier              = "e-commerce-db-instance"
     allocated_storage       = 20
+    db_name                 = "ecommerce"
     engine                  = "mysql"
     engine_version          = "5.7"
     instance_class          = "db.t3.micro"

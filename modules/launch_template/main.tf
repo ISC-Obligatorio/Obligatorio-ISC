@@ -39,7 +39,6 @@ resource "aws_launch_template" "launch_template" {
     systemctl start docker
     usermod -aG docker ec2-user
     docker pull seba904/obligatorio-isc:latest
-    docker rm -f ecommerce-app || true
     docker run -d \
         --name ecommerce-app \
         --restart always \
@@ -47,12 +46,11 @@ resource "aws_launch_template" "launch_template" {
         -e DB_HOST="e-commerce-db-instance.cm2grq1jvbub.us-east-1.rds.amazonaws.com" \
         -e DB_NAME="ecommerce" \
         -e DB_USER="admin" \
-        -e DB_PASS="12345678" \
+        -e DB_PASS="admin1234" \
         seba904/obligatorio-isc:latest
-        mysql -h e-commerce-db-instance.cm2grq1jvbub.us-east-1.rds.amazonaws.com -u admin -p12345678 -e "CREATE DATABASE IF NOT EXISTS ecommerce;"
-        docker exec ecommerce-app cat /var/www/html/db-settings.sql | mysql -h e-commerce-db-instance.cm2grq1jvbub.us-east-1.rds.amazonaws.com -u admin -p12345678 mysql
+    docker exec ecommerce-app cat /var/www/html/db-settings.sql > /home/ec2-user/db-settings.sql
+    chown ec2-user:ec2-user /home/ec2-user/db-settings.sql
+    mysql -h e-commerce-db-instance.cm2grq1jvbub.us-east-1.rds.amazonaws.com -u admin -padmin1234 ecommerce < /home/ec2-user/db-settings.sql
     EOF
     )
 }
-
-# al final del docker exec hay que poner # junto con la ruta del db-settings.sql
