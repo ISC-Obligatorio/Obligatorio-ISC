@@ -48,7 +48,8 @@ module "launch_template" {
     source = "./modules/launch_template"
 
     # Le paso el output del security group
-    sg_template_id = module.security_groups.sg_template_id
+    sg_template_id      = module.security_groups.sg_template_id
+    db_host             = module.database.db_endpoint
 }
 
 module "load_balancer" {

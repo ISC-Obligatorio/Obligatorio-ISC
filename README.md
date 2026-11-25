@@ -26,6 +26,28 @@ Para lograr nuestro objetivo, los servicios de AWS a implementar serán los sigu
 NOTA:
 Se comprobó el funcionamiento del repositorio en las distribuciones de Linux NixOS y CentOS Stream 9. La documentación está basada en CentOS Stream 9 (arquitectura x86_64).
 
+## Diagrama de arquitectura
+
+![](Diagrama_aws.png)
+
+## Datos de la infraestructura
+
+### Networking
+| Componente            | CIDR Block    |
+|:--------------------- | :------------ |
+| **VPC**               | `10.0.0.0/16` |
+| **Subred publica 1**  | `10.0.1.0/24` |
+| **Subred publica 2**  | `10.0.2.0/24` |
+| **Subred privada 1**  | `10.0.5.0/24` |
+| **Subred privada 2**  | `10.0.6.0/24` |
+
+### Security Groups
+| Componente     | Reglas (Ingress)           |
+| :------------- | :------------------------- |
+| **SG del ALB** | *TCP/80* desde `0.0.0.0/0` |
+| **SG del ASG** | *TCP/80* desde el ALB      |
+| **SG del RDS** | *TCP/3306* desde el ASG    |
+
 ## Dependencias
 
 Para poder despelgar el código vamos a precisar las siguientes dependencias:

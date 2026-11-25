@@ -11,7 +11,7 @@ resource "aws_vpc" "vpc-e-commerce" {
 # Internet Gateway
 resource "aws_internet_gateway" "igateway" {
   vpc_id = aws_vpc.vpc-e-commerce.id
-  tags = {
+  tags  = {
     Name = "igateway"
   }
 }

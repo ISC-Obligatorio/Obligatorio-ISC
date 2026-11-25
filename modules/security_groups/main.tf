@@ -1,13 +1,13 @@
 resource "aws_security_group" "lb_sg" {
-    name = "lb_sg"
+    name        = "lb_sg"
     description = "SG para Load Balancer. Permite todo trafico HTTP y manda hacia instancias"
-    vpc_id = var.sg_vpc_id
+    vpc_id      = var.sg_vpc_id
 
     # Trafico entrante solo http puerto 80 desde cualquier ip"
     ingress {
-        from_port = 80
-        to_port = 80
-        protocol = "tcp"  # http
+        from_port   = 80
+        to_port     = 80
+        protocol    = "tcp"  # http
         cidr_blocks = ["0.0.0.0/0"]
     }
 
@@ -21,9 +21,9 @@ resource "aws_security_group" "lb_sg" {
 }
 
 resource "aws_security_group" "template_sg" {
-    name = "template_sg"
+    name        = "template_sg"
     description = "SG para Template (Instancias) Permite trafico solo desde el load balancer y hacia rds"
-    vpc_id = var.sg_vpc_id
+    vpc_id      = var.sg_vpc_id
 
     # Permito solo trafico http desde el load balancer
     #ingress {
@@ -35,18 +35,18 @@ resource "aws_security_group" "template_sg" {
 
     # Permito trafico de cualquier tipo hacia rds para consultas de database (creada mas abajo)
     egress {
-        from_port = 0
-        to_port = 0
-        protocol = -1
+        from_port   = 0
+        to_port     = 0
+        protocol    = -1
         #security_groups = [aws_security_group.sg_rds.id]
         cidr_blocks = ["0.0.0.0/0"]
     }
 }
 
 resource "aws_security_group" "sg_rds" {
-    name = "sg_rds"
+    name        = "sg_rds"
     description = "Permito trafico solo desde SGs de instancia"
-    vpc_id = var.sg_vpc_id
+    vpc_id      = var.sg_vpc_id
 
     # Permito trafico solo desde las instancias por tcp
     #ingress {
