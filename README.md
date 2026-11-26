@@ -110,6 +110,7 @@ sudo yum install terraform -y
 
 ## Instructivo de uso
 
+### Git
 Primero debemos bajar el repositorio desde GitHub, para ello, primero debemos autenticarnos. Existen varias maneras de hacerlo, en este caso lo haremos con llaves ssh.
 
 Para crear la llave de escribir en mi consola
@@ -136,11 +137,15 @@ Al presionar "enter" el repositorio comenzará a descargarse dentro del director
 ```
 git pull
 ```
-Si nos indica que ya estamos actualizados, podremos continuar
+Si nos indica que ya estamos actualizados, podremos continuar.
 
-Con el repositorio ya en nuestra máquina local, lo siguiente es crear el archivo para nuestras credenciales de AWS. Para ello debemos iniciar sesión en AWS. 
+### AWS
+
+Con el repositorio ya en nuestra máquina local, lo siguiente es crear el archivo para nuestras credenciales de AWS. Para ello debemos iniciar sesión en AWS.
 Estando dentro, nos dirigiremos al panel de control y seleccionaremos el laboratorio correspondiente, allí seleccionaremos Módulos -> Laboratorio AWS -> Comenzar laboratorio. Esperamos a que el laboratorio inicie (puede demorar varios minutos).
+
 Cuando el laboratorio inicie, nos permitirá dirigirnos a una pestaña llamada "Detalles AWS", allí aparecera un botón para mostrar (llamado "mostrar") dichas credenciales. Copiamos todo.
+
 Una vez hecho esto, volvemos a nuestra consola y entramos al directorio de aws que haya creado al descargar la dependencia (generalmente llamado ".aws" o "aws"), allí crearemos un archivo llamado "credentials"
 ```
 vim credentials
@@ -154,3 +159,31 @@ Cuando el editor de texto se abra, presionaremos la tecla "insert" y pegaremos l
 Nota: Si cambiamos el nombre del "título" de "[default]" por otro, debemos modificar ese mismo nombre en el repositorio (ubicado en Obligatorio-ISC/provider.tf, dentro del módulo provider encontraremos el parámetro 'profile = "default"', allí modificaremos el nombre de "default" al que hayamos elegido).
 
 Al terminar ya estarán las credenciales de AWS listas para usarse.
+
+### Terraform
+
+En este punto ya tenemos todo preparado para lanzar nuestra infraestructura.
+
+Nota: En caso de querer modificar el valor de las variables, ya sea para cambiar de region, modificar bloques CIDR, usuarios y demás, lo podremos hacer desde el archivo "terraform.tfvars".
+
+La forma de hacerlo es la siguiente:
+
+Primero inicializaremos el directorio.
+```
+terraform init
+```
+
+Segundo, corroboraremos que todo esté en orden.
+```
+terraform validate
+```
+
+Si no hay fallas, podemos proceder con la creación de la infraestructura.
+```
+terraform apply --var-file terraform.tfvars
+```
+Aquí estaremos diciendole que despliegue la infraestructura con el valor de variables que le pasamos mediante el archivo "terraform.tfvars".
+
+Esperamos que todo levante correctamente y ¡listo!
+Ya tendremos la infraestructura desplegada y el endpoint de acceso debería de desplegarse en pantalla.
+
