@@ -107,3 +107,35 @@ sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/RHEL/hashi
 
 sudo yum install terraform -y
 ```
+
+## Instructivo de uso
+
+Primero debemos bajar el repositorio desde GitHub, para ello, primero debemos autenticarnos. Existen varias maneras de hacerlo, en este caso lo haremos con llaves ssh.
+
+Para crear la llave de escribir en mi consola
+```
+ssh-keygen
+```
+Puedo agregar parámetros especificando qué tipo de algoritmo quiero que utilice (como por ejemplo "ed25519), aunque no es necesario.
+Nos pedirá nombre y ubicación del archivo, frase de contraseña y confirmación de la contraseña. Aquí elegimos como mejor nos parezca (se puede dejar todo por defecto).
+
+Este comando generará una llave pública y una llave privada. La privada no debe salir de nuestro equipo, usaremos la pública para compartir al mundo o, en este caso, con nuestra cuenta de GitHub y realizar el enlace.
+Para leer la llave pública podremos utilizar el comando
+```
+cat /ruta/nombre_archivo.pub
+```
+Donde "ruta" es donde indicamos que se guarde el archivo, "nombre_archivo" es el nombre que le pusimos y ".pub" es como le indicamos que nos muestre la llave pública y no la privada.
+
+Nuestro siguiente paso es ir a nuestro GitHub. Una vez hayamos inicado sesión en, nos dirigiremos a nuestra foto de perfil, seleccionaremos Configuración -> Llaves SSH y GPG -> Nueva llave SSH, allí escribiremos un título arbritario y donde dice "llave" es donde pegaremos el resultado del comando "cat".
+
+Cuando terminemos estos pasos podemos proceder a bajar el repositorio. Para ello, primero debemos de ir al repositorio "Obligatorio-ISC", dirigirnos al apartado de "código" y seleccionar la pestaña de "SSH". Allí veremos una url que copiaremos. Luego, nos dirigimos a nuestra terminal, nos paramos en el directorio en el que queremos copiar el repositorio y escribimos lo siguiente:
+```
+git clone <URL Copiada>
+```
+Al presionar "enter" el repositorio comenzará a descargarse dentro del directorio. Una vez terminado, podremos confirmar que tengamos todo haciendo un
+```
+git pull
+```
+Si nos indica que ya estamos actualizados, podremos continuar
+
+Con el repositorio ya en nuestra máquina local, lo siguiente es crear el archivo para nuestras credenciales de AWS.
