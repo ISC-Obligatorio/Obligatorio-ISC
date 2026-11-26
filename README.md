@@ -138,4 +138,19 @@ git pull
 ```
 Si nos indica que ya estamos actualizados, podremos continuar
 
-Con el repositorio ya en nuestra máquina local, lo siguiente es crear el archivo para nuestras credenciales de AWS.
+Con el repositorio ya en nuestra máquina local, lo siguiente es crear el archivo para nuestras credenciales de AWS. Para ello debemos iniciar sesión en AWS. 
+Estando dentro, nos dirigiremos al panel de control y seleccionaremos el laboratorio correspondiente, allí seleccionaremos Módulos -> Laboratorio AWS -> Comenzar laboratorio. Esperamos a que el laboratorio inicie (puede demorar varios minutos).
+Cuando el laboratorio inicie, nos permitirá dirigirnos a una pestaña llamada "Detalles AWS", allí aparecera un botón para mostrar (llamado "mostrar") dichas credenciales. Copiamos todo.
+Una vez hecho esto, volvemos a nuestra consola y entramos al directorio de aws que haya creado al descargar la dependencia (generalmente llamado ".aws" o "aws"), allí crearemos un archivo llamado "credentials"
+```
+vim credentials
+
+ó
+
+vi credentials
+```
+Cuando el editor de texto se abra, presionaremos la tecla "insert" y pegaremos las credenciales de AWS tal cual las copiamos. Salimos presionando "esc" y escribiendo ":wq"
+
+Nota: Si cambiamos el nombre del "título" de "[default]" por otro, debemos modificar ese mismo nombre en el repositorio (ubicado en Obligatorio-ISC/provider.tf, dentro del módulo provider encontraremos el parámetro 'profile = "default"', allí modificaremos el nombre de "default" al que hayamos elegido).
+
+Al terminar ya estarán las credenciales de AWS listas para usarse.
