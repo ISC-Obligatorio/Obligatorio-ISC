@@ -32,6 +32,10 @@ Se comprobó el funcionamiento del repositorio en las distribuciones de Linux Ni
 
 ## Datos de la infraestructura
 
+### Instancias
+
+t3.micro
+
 ### Networking
 | Componente            | CIDR Block    |
 |:--------------------- | :------------ |
