@@ -22,6 +22,12 @@ module "database" {
 
     # Le mando el id del SG del RDS
     sg_rds_id = module.security_groups.sg_rds_id
+
+    # Depends ON para esperar a que el módulo del que es dependiente termine
+    depends_on = [
+        module.vpc,
+        module.security_groups
+    ]
 }
 
 module "target_group" {
@@ -29,6 +35,10 @@ module "target_group" {
 
     # Saco el vpc_id del módulo de VPC (Networking)
     network_vpc_id = module.vpc.vpc_id
+
+    depends_on = [ 
+        module.vpc
+    ]
 }
 
 module "ASG" {
@@ -42,6 +52,14 @@ module "ASG" {
 
     # Saco el launch_template_id del modulo de launch_template
     launch_template_id = module.launch_template.launch_template_id
+
+    # Depends ON para esperar a que el módulo del que es dependiente termine
+    depends_on = [  
+        module.vpc,
+        module.launch_template,
+        module.target_group,
+        module.database # Creo las instancias despues de la database para que una vez se creen ya puedan acceder a la misma
+    ]
 }
 
 module "launch_template" {
@@ -50,6 +68,11 @@ module "launch_template" {
     # Le paso el output del security group
     sg_template_id      = module.security_groups.sg_template_id
     db_host             = module.database.db_endpoint
+
+    # Depends ON para esperar a que el módulo del que es dependiente termine
+    depends_on = [  
+        module.security_groups
+    ]
 }
 
 module "load_balancer" {
@@ -64,12 +87,24 @@ module "load_balancer" {
 
     # Le paso el output del security group
     sg_lb_id = module.security_groups.sg_lb_id
+
+    #  Depends ON para esperar a que el módulo del que es dependiente termine
+    depends_on = [  
+        module.vpc,
+        module.security_groups,
+        module.target_group
+    ]
 }
 
 module "security_groups" {
     source = "./modules/security_groups"
 
     sg_vpc_id = module.vpc.vpc_id
+
+    #  Depends ON para esperar a que el módulo del que es dependiente termine
+    depends_on = [  
+        module.vpc
+    ]
 }
 
 #Agrego la pass harcodeada del rds en tfvars (cambiar esto). 
