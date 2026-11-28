@@ -21,7 +21,6 @@ module "database" {
         module.vpc.subnet_privada_rds_1_id,
         module.vpc.subnet_privada_rds_2_id
     ]
-    asg_sg_id   = module.ASG.asg_id
 
     # Leo del archivo local las credenciales
     username    = local.credentials.username
@@ -65,7 +64,7 @@ module "ASG" {
         module.vpc,
         module.launch_template,
         module.target_group,
-        module.database # Creo las instancias despues de la database para que una vez se creen ya puedan acceder a la misma
+        module.database # Espero a que levante para que las instancias puedan acceder a la DB ni bien creada
     ]
 }
 

@@ -6,10 +6,6 @@ variable "vpc_id" {
     type = string  
 }
 
-variable "asg_sg_id" {
-    type = string  
-}
-
 variable "username" {
     type = string
 }
