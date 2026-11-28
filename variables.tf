@@ -39,18 +39,6 @@ variable "availability-zone-az2" {
 }
 
 #database
-variable "DB_USER" {
-    description = "username obligatorio"
-    type        = string
-    sensitive   = true
-}
-
-variable "DB_PASS" {
-    description = "contraseña de minimo 8 caracteres"
-    type        = string
-    sensitive   = true
-}
-
 variable "DB_HOST" {
     description = ""
     type        = string
