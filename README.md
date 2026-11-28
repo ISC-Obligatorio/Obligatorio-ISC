@@ -170,7 +170,15 @@ En este punto ya tenemos todo preparado para lanzar nuestra infraestructura.
 
 Nota: En caso de querer modificar el valor de las variables, ya sea para cambiar de region, modificar bloques CIDR, usuarios y demás, lo podremos hacer desde el archivo "terraform.tfvars".
 
-La forma de hacerlo es la siguiente:
+Nota2: Debo de crear un archivo llamado "credentials.json" en el directorio de trabajo de Terraform (si deseo cambiar el destino del archivo, también debo modificar el path del mismo en "Obligatorio-ISC/main.tf -> locals). Este archivo definirá mis credenciales para el acceso a la base de datos, el archivo debe de tener el siguiente formato:
+```
+{
+    "username": "<usuario>",
+    "password": "<contraseña>"
+}
+```
+
+La forma de inicializar la infraestructura es la siguiente:
 
 Primero inicializaremos el directorio.
 ```
