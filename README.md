@@ -150,7 +150,22 @@ Estando dentro, nos dirigiremos al panel de control y seleccionaremos el laborat
 
 Cuando el laboratorio inicie, nos permitirá dirigirnos a una pestaña llamada "Detalles AWS", allí aparecera un botón para mostrar (llamado "mostrar") dichas credenciales. Copiamos todo.
 
-Una vez hecho esto, volvemos a nuestra consola y entramos al directorio de aws que haya creado al descargar la dependencia (generalmente llamado ".aws" o "aws"), allí crearemos un archivo llamado "credentials"
+Una vez hecho esto, volvemos a nuestra consola y entramos al directorio de nuestro usuario local a la carpeta ".aws" con
+```
+cd /home/<usuario>/.aws/
+```
+
+Nota: Podemos saber el nombre de nuestro usuario con
+```
+whoami
+```
+
+En caso de que no exista el directorio, lo creamos
+```
+mkdir /home/<usuario>/.aws
+```
+
+Allí crearemos un archivo llamado "credentials"
 ```
 vim credentials
 
@@ -170,7 +185,15 @@ En este punto ya tenemos todo preparado para lanzar nuestra infraestructura.
 
 Nota: En caso de querer modificar el valor de las variables, ya sea para cambiar de region, modificar bloques CIDR, usuarios y demás, lo podremos hacer desde el archivo "terraform.tfvars".
 
-La forma de hacerlo es la siguiente:
+Nota2: Debo de crear un archivo llamado "credentials.json" en el directorio de trabajo de Terraform (si deseo cambiar el destino del archivo, también debo modificar el path del mismo en "Obligatorio-ISC/main.tf -> locals). Este archivo definirá mis credenciales para el acceso a la base de datos, el archivo debe de tener el siguiente formato:
+```
+{
+    "username": "<usuario>",
+    "password": "<contraseña>"
+}
+```
+
+La forma de inicializar la infraestructura es la siguiente:
 
 Primero inicializaremos el directorio.
 ```
@@ -189,5 +212,7 @@ terraform apply --var-file terraform.tfvars
 Aquí estaremos diciendole que despliegue la infraestructura con el valor de variables que le pasamos mediante el archivo "terraform.tfvars".
 
 Esperamos que todo levante correctamente y ¡listo!
+Sabremos que está todo pronto cuando muestre en pantalla 'instances_status = "Healthy""'
+
 Ya tendremos la infraestructura desplegada y el endpoint de acceso debería de desplegarse en pantalla.
 

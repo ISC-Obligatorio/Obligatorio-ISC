@@ -45,8 +45,8 @@ resource "aws_launch_template" "launch_template" {
         -p 80:80 \
         -e DB_HOST="${var.db_host}" \
         -e DB_NAME="ecommerce" \
-        -e DB_USER="admin" \
-        -e DB_PASS="admin1234" \
+        -e DB_USER="${var.username}" \
+        -e DB_PASS="${var.password}" \
         seba904/obligatorio-isc:latest
     docker exec ecommerce-app cat /var/www/html/db-settings.sql > /home/ec2-user/db-settings.sql
     chown ec2-user:ec2-user /home/ec2-user/db-settings.sql

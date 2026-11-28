@@ -9,6 +9,11 @@ module "vpc" {
     availability-zone-az2   = var.availability-zone-az2
 }
 
+# Leo el archivo JSON del directorio principal de Terraform para las credenciales de la DB
+locals {
+    credentials = jsondecode(file("${path.root}/credentials.json"))
+}
+
 module "database" {
     source                  = "./modules/database"
     vpc_id                  = module.vpc.vpc_id
@@ -16,12 +21,19 @@ module "database" {
         module.vpc.subnet_privada_rds_1_id,
         module.vpc.subnet_privada_rds_2_id
     ]
-    asg_sg_id   = module.ASG.asg_id
-    username    = var.DB_USER
-    password    = var.DB_PASS
+
+    # Leo del archivo local las credenciales
+    username    = local.credentials.username
+    password    = local.credentials.password
 
     # Le mando el id del SG del RDS
     sg_rds_id = module.security_groups.sg_rds_id
+
+    # Depends ON para esperar a que el módulo del que es dependiente termine
+    depends_on = [
+        module.vpc,
+        module.security_groups
+    ]
 }
 
 module "target_group" {
@@ -29,6 +41,10 @@ module "target_group" {
 
     # Saco el vpc_id del módulo de VPC (Networking)
     network_vpc_id = module.vpc.vpc_id
+
+    depends_on = [ 
+        module.vpc
+    ]
 }
 
 module "ASG" {
@@ -42,6 +58,14 @@ module "ASG" {
 
     # Saco el launch_template_id del modulo de launch_template
     launch_template_id = module.launch_template.launch_template_id
+
+    # Depends ON para esperar a que el módulo del que es dependiente termine
+    depends_on = [  
+        module.vpc,
+        module.launch_template,
+        module.target_group,
+        module.database # Espero a que levante para que las instancias puedan acceder a la DB ni bien creada
+    ]
 }
 
 module "launch_template" {
@@ -50,6 +74,15 @@ module "launch_template" {
     # Le paso el output del security group
     sg_template_id      = module.security_groups.sg_template_id
     db_host             = module.database.db_endpoint
+
+    # Leo del archivo local las credenciales
+    username    = local.credentials.username
+    password    = local.credentials.password
+
+    # Depends ON para esperar a que el módulo del que es dependiente termine
+    depends_on = [  
+        module.security_groups
+    ]
 }
 
 module "load_balancer" {
@@ -64,12 +97,24 @@ module "load_balancer" {
 
     # Le paso el output del security group
     sg_lb_id = module.security_groups.sg_lb_id
+
+    #  Depends ON para esperar a que el módulo del que es dependiente termine
+    depends_on = [  
+        module.vpc,
+        module.security_groups,
+        module.target_group
+    ]
 }
 
 module "security_groups" {
     source = "./modules/security_groups"
 
     sg_vpc_id = module.vpc.vpc_id
+
+    #  Depends ON para esperar a que el módulo del que es dependiente termine
+    depends_on = [  
+        module.vpc
+    ]
 }
 
 #Agrego la pass harcodeada del rds en tfvars (cambiar esto). 

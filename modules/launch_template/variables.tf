@@ -3,3 +3,10 @@ variable "db_host" {
     description = "Endpoint DNS de la base de datos"
     type        = string  
 }
+variable "username" {
+    type = string
+}
+variable "password" {
+    type = string
+    sensitive = true # Oculta valor de las salidas de Terraform
+}
