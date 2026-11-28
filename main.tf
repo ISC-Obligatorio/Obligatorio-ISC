@@ -9,6 +9,11 @@ module "vpc" {
     availability-zone-az2   = var.availability-zone-az2
 }
 
+# Leo el archivo JSON del directorio principal de Terraform para las credenciales de la DB
+locals {
+    credentials = jsondecode(file("${path.root}/credentials.json"))
+}
+
 module "database" {
     source                  = "./modules/database"
     vpc_id                  = module.vpc.vpc_id
@@ -17,8 +22,10 @@ module "database" {
         module.vpc.subnet_privada_rds_2_id
     ]
     asg_sg_id   = module.ASG.asg_id
-    username    = var.DB_USER
-    password    = var.DB_PASS
+
+    # Leo del archivo local las credenciales
+    username    = local.credentials.username
+    password    = local.credentials.password
 
     # Le mando el id del SG del RDS
     sg_rds_id = module.security_groups.sg_rds_id
@@ -68,6 +75,10 @@ module "launch_template" {
     # Le paso el output del security group
     sg_template_id      = module.security_groups.sg_template_id
     db_host             = module.database.db_endpoint
+
+    # Leo del archivo local las credenciales
+    username    = local.credentials.username
+    password    = local.credentials.password
 
     # Depends ON para esperar a que el módulo del que es dependiente termine
     depends_on = [  
