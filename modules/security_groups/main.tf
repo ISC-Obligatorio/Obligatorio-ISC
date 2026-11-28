@@ -84,6 +84,3 @@ resource "aws_security_group_rule" "rds_from_template_3306" {
     security_group_id        = aws_security_group.sg_rds.id
     source_security_group_id = aws_security_group.template_sg.id
 }
-
-
-# Si funciona comentar los cambios
