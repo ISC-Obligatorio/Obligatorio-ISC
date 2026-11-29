@@ -38,7 +38,7 @@ module "database" {
 }
 
 module "target_group" {
-    source = "git::https://github.com/ISC-Obligatorio/Target-Group.git"
+    source = "git::https://github.com/ISC-Obligatorio/Target-Group.git?ref=v1.0"
 
     # Saco el vpc_id del módulo de VPC (Networking)
     network_vpc_id = module.vpc.vpc_id
@@ -49,7 +49,7 @@ module "target_group" {
 }
 
 module "ASG" {
-    source = "git::https://github.com/ISC-Obligatorio/ASG.git?ref=v1.0"
+    source = "git::https://github.com/ISC-Obligatorio/ASG.git?ref=v1.1"
 
     # Saco el target_group_arn del modulo de lb_tg (Target Group)
     target_group_arn = module.target_group.target_group_arn
@@ -109,7 +109,7 @@ module "load_balancer" {
 }
 
 module "security_groups" {
-    source = "git::https://github.com/ISC-Obligatorio/Security-Groups.git"
+    source = "git::https://github.com/ISC-Obligatorio/Security-Groups.git?ref=v1.0"
 
     sg_vpc_id = module.vpc.vpc_id
 
