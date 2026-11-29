@@ -1,5 +1,5 @@
 module "vpc" {
-    source                  = "./modules/Networking"
+    source                  = "git::https://github.com/ISC-Obligatorio/Networking.git"
     vpc_cidr                = var.vpc_cidr
     subnet-publica-1        = var.subnet-publica-1
     subnet-publica-2        = var.subnet-publica-2
@@ -15,14 +15,15 @@ locals {
 }
 
 module "database" {
-    source                  = "./modules/database"
-    vpc_id                  = module.vpc.vpc_id
+    source                  = "git::https://github.com/ISC-Obligatorio/Database.git"
+    #vpc_id                  = module.vpc.vpc_id
     private_subnet_rds_ids  = [
         module.vpc.subnet_privada_rds_1_id,
         module.vpc.subnet_privada_rds_2_id
     ]
 
     # Leo del archivo local las credenciales
+    db_name     = var.DB_NAME
     username    = local.credentials.username
     password    = local.credentials.password
 
@@ -37,7 +38,7 @@ module "database" {
 }
 
 module "target_group" {
-    source = "./modules/target_group"
+    source = "git::https://github.com/ISC-Obligatorio/Target-Group.git"
 
     # Saco el vpc_id del módulo de VPC (Networking)
     network_vpc_id = module.vpc.vpc_id
@@ -48,7 +49,7 @@ module "target_group" {
 }
 
 module "ASG" {
-    source = "./modules/ASG"
+    source = "git::https://github.com/ISC-Obligatorio/ASG.git?ref=v1.0"
 
     # Saco el target_group_arn del modulo de lb_tg (Target Group)
     target_group_arn = module.target_group.target_group_arn
@@ -69,11 +70,12 @@ module "ASG" {
 }
 
 module "launch_template" {
-    source = "./modules/launch_template"
+    source = "git::https://github.com/ISC-Obligatorio/Launch-Template.git"
 
     # Le paso el output del security group
     sg_template_id      = module.security_groups.sg_template_id
     db_host             = module.database.db_endpoint
+    db_name             = var.DB_NAME 
 
     # Leo del archivo local las credenciales
     username    = local.credentials.username
@@ -86,7 +88,7 @@ module "launch_template" {
 }
 
 module "load_balancer" {
-    source = "./modules/load_balancer"
+    source = "git::https://github.com/ISC-Obligatorio/Load-Balancer.git"
 
     # Le paso subnets al lb
     lb_subnet_publica_1 = module.vpc.lb_subnet_publica_1_id # mismo caso que modulo asg
@@ -107,7 +109,7 @@ module "load_balancer" {
 }
 
 module "security_groups" {
-    source = "./modules/security_groups"
+    source = "git::https://github.com/ISC-Obligatorio/Security-Groups.git"
 
     sg_vpc_id = module.vpc.vpc_id
 

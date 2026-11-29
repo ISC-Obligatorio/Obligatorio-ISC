@@ -39,12 +39,6 @@ variable "availability-zone-az2" {
 }
 
 #database
-variable "DB_HOST" {
-    description = ""
-    type        = string
-    sensitive   = true
-}
-
 variable "DB_NAME" {
     description = ""
     type        = string
