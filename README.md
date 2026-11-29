@@ -1,5 +1,5 @@
 # Obligatorio-ISC
-#Obligatorio Implementación de soluciones cloud Lopez-Casavalle
+Obligatorio Implementación de soluciones cloud Lopez-Casavalle
 
 # Infraestructura automatizada con terraform
 
@@ -7,9 +7,9 @@
 
 La idea del proyecto es poder desplegar de forma automática, en AWS, una infraestructura capaz de sostener una aplicación web de venta de productos.
 
-La aplicación será desplegada a través de contenedores Docker dentro de las instancias EC2 en AWS. La imagen de los contenedores está basada en la imagen inicial "php:2.2-apache" y haremos un build con la aplicación y configuraciones pertinentes. Esta nueva imagen estará subida a un repositorio público en DockerHUB y es a donde le diremos a nuestras instancias que vayan a buscarla.
+La aplicación será desplegada a través de contenedores Docker dentro de las instancias EC2 en AWS. La imagen de los contenedores está basada en la imagen inicial "php:8.2-apache" y haremos un build con la aplicación y configuraciones pertinentes. Esta nueva imagen estará subida a un repositorio público en DockerHUB y es a donde le diremos a nuestras instancias que vayan a buscarla.
 
-Esta debe ser tolerante a fallas, debe poder soportar picos de tráfico, debe estar restringida al máximo (es decir, de toda la infraestructura, solo vamos a poder acceder a las instancias (aplicación) y únicamente mediante nuestro Load Balancer) y deberá tener uns solución de respaldos.
+Esta debe ser tolerante a fallas, debe poder soportar picos de tráfico, debe estar restringida al máximo (es decir, de toda la infraestructura, solo vamos a poder acceder a las instancias (aplicación) y únicamente mediante nuestro Load Balancer) y deberá tener una solución de respaldos.
 
 Para lograr nuestro objetivo, los servicios de AWS a implementar serán los siguientes:
 - VPC
@@ -22,6 +22,7 @@ Para lograr nuestro objetivo, los servicios de AWS a implementar serán los sigu
 - RDS
 - RDS Snapshots
 - Security Groups
+- CloudWatch
 
 NOTA:
 Se comprobó el funcionamiento del repositorio en las distribuciones de Linux NixOS y CentOS Stream 9. La documentación está basada en CentOS Stream 9 (arquitectura x86_64).
@@ -33,8 +34,12 @@ Se comprobó el funcionamiento del repositorio en las distribuciones de Linux Ni
 ## Datos de la infraestructura
 
 ### Instancias
-
-t3.micro
+| Componente        |Especificación    |
+| :---------------- | :--------------- | 
+| Tipo de instancia | t3.micro         |
+| AMI               | Amazon Linux     |
+| DB                | MySQL 5.7 (RDS)  |
+| Runtime web       | PHP 8.2 (Apache) |
 
 ### Networking
 | Componente            | CIDR Block    |
@@ -52,9 +57,23 @@ t3.micro
 | **SG del ASG** | *TCP/80* desde el ALB      |
 | **SG del RDS** | *TCP/3306* desde el ASG    |
 
+### Lista de repositorios 
+
+Para tener una infraestructura modular permitiendo que sea reutilizable, de fácil mantenimiento y tener versiones independientes, implementamos una estructura multi-repo bajo la organización **ISC-Obligatorio**. Cada servicio esta aislado en su propio repositorio: 
+- **ASG:** Configuración del Auto Scaling Group.
+- **Database:** Despliega la instancia RDS en las subredes privadas y configura los snapshots.
+- **Launch-Template:** Se definen la AMI, el tipo de instancia y el user_data.
+- **Load-Balancer:** Application Load Balancer y listener HTTP de entrada.
+- **Networking:** Crea VPC, subredes públicas y privadas en diferentes AZ, Internet Gateway y tablas de ruteo.
+- **Security-Groups:** Reglas de trafico entre ALB, EC2 y RDS.
+- **Target-Group:** Define el grupo destino y los health checks
+- **CloudWatch:** Alarmas de monitoreo para detectar instancias *unhealthy* en el ALB, picos de CPU en RDS y el ASG.
+
+Nota: Es necesario contar con permisos de acceso a los 8 repositorios dentro de la organización **ISC-Obligatorio** antes de ejecutar `terraform init`.
+
 ## Dependencias
 
-Para poder despelgar el código vamos a precisar las siguientes dependencias:
+Para poder desplegar el código vamos a precisar las siguientes dependencias:
 - unzip
 - curl
 - aws
@@ -185,7 +204,7 @@ En este punto ya tenemos todo preparado para lanzar nuestra infraestructura.
 
 Nota: En caso de querer modificar el valor de las variables, ya sea para cambiar de region, modificar bloques CIDR, usuarios y demás, lo podremos hacer desde el archivo "terraform.tfvars".
 
-Nota2: Debo de crear un archivo llamado "credentials.json" en el directorio de trabajo de Terraform (si deseo cambiar el destino del archivo, también debo modificar el path del mismo en "Obligatorio-ISC/main.tf -> locals). Este archivo definirá mis credenciales para el acceso a la base de datos, el archivo debe de tener el siguiente formato:
+Nota2: Debo de crear un archivo llamado "credentials.json" en el directorio de trabajo de Terraform (si deseo cambiar el destino del archivo, también debo modificar el path del mismo en "Obligatorio-ISC/main.tf" -> locals). Este archivo definirá mis credenciales para el acceso a la base de datos, el archivo debe de tener el siguiente formato:
 ```
 {
     "username": "<usuario>",
@@ -212,7 +231,11 @@ terraform apply --var-file terraform.tfvars
 Aquí estaremos diciendole que despliegue la infraestructura con el valor de variables que le pasamos mediante el archivo "terraform.tfvars".
 
 Esperamos que todo levante correctamente y ¡listo!
-Sabremos que está todo pronto cuando muestre en pantalla 'instances_status = "Healthy""'
+Sabremos que está todo pronto cuando muestre en pantalla 'instances_status = "Healthy"'
 
 Ya tendremos la infraestructura desplegada y el endpoint de acceso debería de desplegarse en pantalla.
 
+Finalmente una ves que se desea dar por terminado con el laboratorio, ejecutaremos el siguiente comando.
+```
+terraform destroy --var-file terraform.tfvars
+```

@@ -118,3 +118,18 @@ module "security_groups" {
         module.vpc
     ]
 }
+
+module "cloudwatch" {
+    source          = "git::https://github.com/ISC-Obligatorio/CloudWatch.git"
+    lb_arn          = module.load_balancer.lb_arn
+    tg_arn          = module.target_group.target_group_arn
+    db_identifier   = module.database.db_identifier
+    asg_name        = module.ASG.asg_name 
+
+    depends_on = [ 
+        module.load_balancer,
+        module.target_group,
+        module.database,
+        module.ASG
+     ]
+}
