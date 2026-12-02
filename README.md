@@ -29,7 +29,7 @@ Se comprobó el funcionamiento del repositorio en las distribuciones de Linux Ni
 
 ## Diagrama de arquitectura
 
-![](Diagrama_aws.png)
+![](../../Descargas/drawio)
 
 ## Datos de la infraestructura
 
