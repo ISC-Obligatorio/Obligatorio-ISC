@@ -19,7 +19,7 @@ Para lograr nuestro objetivo, los servicios de AWS a implementar serán los sigu
 - Launch Template (Instancias EC2 (t3.micro))
 - Target Group
 - Auto Scaling Group
-- RDS
+- RDS (Configurado con Multi-AZ)
 - RDS Snapshots
 - Security Groups
 - CloudWatch
@@ -62,7 +62,7 @@ Se comprobó el funcionamiento del repositorio en las distribuciones de Linux Ni
 
 Para tener una infraestructura modular permitiendo que sea reutilizable, de fácil mantenimiento y tener versiones independientes, implementamos una estructura multi-repo bajo la organización **ISC-Obligatorio**. Cada servicio esta aislado en su propio repositorio: 
 - **ASG:** Configuración del Auto Scaling Group.
-- **Database:** Despliega la instancia RDS en las subredes privadas y configura los snapshots.
+- **Database:** Despliega la instancia RDS en las subredes privadas, configura los snapshots y el Multi-AZ.
 - **Launch-Template:** Se definen la AMI, el tipo de instancia y el user_data.
 - **Load-Balancer:** Application Load Balancer y listener HTTP de entrada.
 - **Networking:** Crea VPC, subredes públicas y privadas en diferentes AZ, Internet Gateway y tablas de ruteo.
@@ -149,11 +149,11 @@ Para leer la llave pública podremos utilizar el comando
 ```
 cat /ruta/nombre_archivo.pub
 ```
-Donde "ruta" es donde indicamos que se guarde el archivo, "nombre_archivo" es el nombre que le pusimos y ".pub" es como le indicamos que nos muestre la llave pública y no la privada.
+Donde "ruta" es donde indicamos que se guarde el archivo, "nombre_archivo" es el nombre que le pusimos y ".pub" es cómo le indicamos que nos muestre la llave pública y no la privada.
 
-Nuestro siguiente paso es ir a nuestro GitHub. Una vez hayamos iniciado sesión en, nos dirigiremos a nuestra foto de perfil, seleccionaremos Configuración -> Llaves SSH y GPG -> Nueva llave SSH, allí escribiremos un título arbitrario y donde dice "llave" es donde pegaremos el resultado del comando "cat".
+Nuestro siguiente paso es ir a nuestro GitHub. Una vez hayamos iniciado sesión, nos dirigiremos a nuestra foto de perfil, seleccionaremos Configuración -> Llaves SSH y GPG -> Nueva llave SSH. Allí escribiremos un título arbitrario y, donde dice "llave", es donde pegaremos el resultado del comando "cat".
 
-Cuando terminemos estos pasos podemos proceder a bajar el repositorio. Para ello, primero debemos de ir al repositorio "Obligatorio-ISC", dirigirnos al apartado de "código" y seleccionar la pestaña de "SSH". Allí veremos una url que copiaremos. Luego, nos dirigimos a nuestra terminal, nos paramos en el directorio en el que queremos copiar el repositorio y escribimos lo siguiente:
+Cuando terminemos estos pasos, podemos proceder a bajar el repositorio. Para ello, primero debemos de ir al repositorio "Obligatorio-ISC", dirigirnos al apartado de "código" y seleccionar la pestaña de "SSH". Allí veremos una url que copiaremos. Luego, nos dirigimos a nuestra terminal, nos pararemos en el directorio en el que queremos copiar el repositorio y escribimos lo siguiente:
 ```
 git clone <URL Copiada>
 ```
@@ -197,7 +197,7 @@ Cuando el editor de texto se abra, presionaremos la tecla "insert" y pegaremos l
 
 Nota: Si cambiamos el nombre del "título" de "[default]" por otro, debemos modificar ese mismo nombre en el repositorio (ubicado en Obligatorio-ISC/provider.tf, dentro del módulo provider encontraremos el parámetro 'profile = "default"', allí modificaremos el nombre de "default" al que hayamos elegido).
 
-Al terminar ya estarán las credenciales de AWS listas para usarse.
+Al terminar ya estarían las credenciales de AWS listas para usarse.
 
 ### Terraform
 
@@ -210,7 +210,7 @@ cd Obligatorio-ISC
 
 Nota: En caso de querer modificar el valor de las variables, ya sea para cambiar de region, modificar bloques CIDR, usuarios y demás, lo podremos hacer desde el archivo "terraform.tfvars".
 
-Nota2: Debo de crear un archivo llamado "credentials.json" en el directorio de trabajo de Terraform (si deseo cambiar el destino del archivo, también debo modificar el path del mismo en "Obligatorio-ISC/main.tf" -> locals). Este archivo definirá mis credenciales para el acceso a la base de datos, el archivo debe de tener el siguiente formato:
+Nota2: Debo de crear un archivo llamado "credentials.json" en el directorio de trabajo de Terraform (si deseo cambiar el destino del archivo, también debo modificar el path del mismo en "Obligatorio-ISC/main.tf" -> locals). Este archivo definirá mis credenciales para el acceso a la base de datos. El archivo debe de tener el siguiente formato:
 ```
 {
     "username": "<usuario>",
@@ -225,16 +225,16 @@ Primero inicializaremos el directorio.
 terraform init
 ```
 
-Segundo, corroboraremos que todo esté en orden.
+Segundo, corroboraremos que todo esté en órden.
 ```
 terraform validate
 ```
 
-Si no hay fallas, podemos proceder con la creación de la infraestructura.
+Si no hay fallas, podremos proceder con la creación de la infraestructura.
 ```
 terraform apply --var-file terraform.tfvars
 ```
-Aquí estaremos diciendole que despliegue la infraestructura con el valor de variables que le pasamos mediante el archivo "terraform.tfvars".
+Aquí estaremos diciéndole que despliegue la infraestructura con el valor de las variables que le pasamos mediante el archivo "terraform.tfvars".
 
 Esperamos que todo levante correctamente y ¡listo!
 Sabremos que está todo pronto cuando muestre en pantalla 'instances_status = "Healthy"'
