@@ -29,17 +29,18 @@ Se comprobó el funcionamiento del repositorio en las distribuciones de Linux Ni
 
 ## Diagrama de arquitectura
 
-![](Diagrama_aws.png)
+![](./Imagen/drawio.png)
 
 ## Datos de la infraestructura
 
 ### Instancias
-| Componente        |Especificación    |
-| :---------------- | :--------------- | 
-| Tipo de instancia | t3.micro         |
-| AMI               | Amazon Linux     |
-| DB                | MySQL 5.7 (RDS)  |
-| Runtime web       | PHP 8.2 (Apache) |
+| Componente          |Especificación           |
+| :------------------ | :---------------------- | 
+| Tipo de instancia   | t3.micro                |
+| AMI                 | Amazon Linux            |
+| DB                  | MySQL 5.7 (RDS)         |
+| Runtime web         | PHP 8.2 (Apache)        |
+| Alta disponibilidad | RDS Multi-AZ (Failover) |
 
 ### Networking
 | Componente            | CIDR Block    |
@@ -150,7 +151,7 @@ cat /ruta/nombre_archivo.pub
 ```
 Donde "ruta" es donde indicamos que se guarde el archivo, "nombre_archivo" es el nombre que le pusimos y ".pub" es como le indicamos que nos muestre la llave pública y no la privada.
 
-Nuestro siguiente paso es ir a nuestro GitHub. Una vez hayamos inicado sesión en, nos dirigiremos a nuestra foto de perfil, seleccionaremos Configuración -> Llaves SSH y GPG -> Nueva llave SSH, allí escribiremos un título arbritario y donde dice "llave" es donde pegaremos el resultado del comando "cat".
+Nuestro siguiente paso es ir a nuestro GitHub. Una vez hayamos iniciado sesión en, nos dirigiremos a nuestra foto de perfil, seleccionaremos Configuración -> Llaves SSH y GPG -> Nueva llave SSH, allí escribiremos un título arbitrario y donde dice "llave" es donde pegaremos el resultado del comando "cat".
 
 Cuando terminemos estos pasos podemos proceder a bajar el repositorio. Para ello, primero debemos de ir al repositorio "Obligatorio-ISC", dirigirnos al apartado de "código" y seleccionar la pestaña de "SSH". Allí veremos una url que copiaremos. Luego, nos dirigimos a nuestra terminal, nos paramos en el directorio en el que queremos copiar el repositorio y escribimos lo siguiente:
 ```
@@ -202,6 +203,11 @@ Al terminar ya estarán las credenciales de AWS listas para usarse.
 
 En este punto ya tenemos todo preparado para lanzar nuestra infraestructura.
 
+Antes que nada entraremos al directorio clonado.
+```
+cd Obligatorio-ISC
+```
+
 Nota: En caso de querer modificar el valor de las variables, ya sea para cambiar de region, modificar bloques CIDR, usuarios y demás, lo podremos hacer desde el archivo "terraform.tfvars".
 
 Nota2: Debo de crear un archivo llamado "credentials.json" en el directorio de trabajo de Terraform (si deseo cambiar el destino del archivo, también debo modificar el path del mismo en "Obligatorio-ISC/main.tf" -> locals). Este archivo definirá mis credenciales para el acceso a la base de datos, el archivo debe de tener el siguiente formato:
@@ -235,7 +241,7 @@ Sabremos que está todo pronto cuando muestre en pantalla 'instances_status = "H
 
 Ya tendremos la infraestructura desplegada y el endpoint de acceso debería de desplegarse en pantalla.
 
-Finalmente una ves que se desea dar por terminado con el laboratorio, ejecutaremos el siguiente comando.
+Finalmente una vez que se desea dar por terminado con el laboratorio, ejecutaremos el siguiente comando.
 ```
 terraform destroy --var-file terraform.tfvars
 ```
